@@ -12,6 +12,8 @@
 # include "Invoice.h"
 # include "payment.h"
 
+/* Teste de pipeline recusado e do merge 
+1- se não passar dos testes, sast e dast então não tem como dar merge */
 /* Guarda o estado da sessão: os autores e os livros cadastrados e o pedido do cliente atual. */
 struct Store
 {
@@ -89,7 +91,8 @@ static std::string commandCustomer(Store &store, std::istringstream &in)
     int id = 0;
     int discount = 0;
 
-    if (!readInt(in, id) || !readInt(in, discount))
+    /* CWE-20, validação de entrada, diferente do requisito 3, feito a validação do período de desconto */
+    if (!readInt(in, id) || !readInt(in, discount) || discount < 0 || discount > 100)
     {
         return "Error: use customer <id> <discount> <name>";
     }
